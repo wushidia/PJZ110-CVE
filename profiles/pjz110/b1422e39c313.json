@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "pjz110-gb1422e39c313",
+  "status": "verified",
+  "device": {
+    "manufacturer": "OnePlus",
+    "model": "OnePlus 13",
+    "codename": "PJZ110",
+    "product": "OP5D0DL1",
+    "androidRelease": "17",
+    "platform": "sun",
+    "soc": "[已脱敏]8750",
+    "kernelRelease": "6.6.118-android15-8-gb1422e39c313-abogki552867473-4k",
+    "pageSize": 4096,
+    "onlineCpus": 8,
+    "selinux": "Enforcing"
+  },
+  "images": {
+    "bootSha256": "18ee822edec1d76ee40cec8c54906c40c64f5925a14a426a3fb4b1dc26abe8f9",
+    "xblConfigSha256": "bc874238846b96f56b9fcd8d463ec0d76ef6ec784e7e1e5465647b97a5302066",
+    "bootKernelSize": 37001728,
+    "decodedImageSha256": "10c2ed44d3343ed1496ae86cb408265a1695d255ca68d12a76a11b078d59c3a1"
+  },
+  "artifacts": {
+    "timer": {
+      "source": "src/timer.c",
+      "threads": true
+    }
+  },
+  "constants": {
+    "staticTimerSite": "0xffffffc0801a652c",
+    "timerSiteLow21": "0x1a652c",
+    "timerAlloc": 264,
+    "credReq": 184,
+    "credAlloc": 192,
+    "selinuxStateStatic": "0xffffffc08239c620",
+    "panicOnWarnStatic": "0xffffffc08214b2cc",
+    "credUidOff": 8,
+    "taskCredOff": 2080,
+    "copyProcessLow21": "0xacdb0",
+    "taskAllocBytes": 4800,
+    "rootUserStatic": "0xffffffc08216f830",
+    "initUserNsStatic": "0xffffffc08216f5a0",
+    "initUcountsStatic": "0xffffffc082171300",
+    "initGroupsStatic": "0xffffffc082170d90",
+    "fullCap": "0x1ffffffffff",
+    "selinuxSid": 1
+  },
+  "verified": {
+    "date": "2026-12-05",
+    "result": "User confirmed KernelSU late-loaded successfully through the GhostLock v1.5 (91) fake-cred path",
+    "logs": [
+      "user report: GhostLock v1.5 (91) / timer fake -> KernelSU works"
+    ]
+  }
+}

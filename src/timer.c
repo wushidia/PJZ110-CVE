@@ -1,7 +1,7 @@
 /*
  * POSIX CPU timer UAF - uid-0 shell + KernelSU late-load
  * Target : OnePlus PJZ110 (SM8750 / sun), Android 17
- * Kernel : 6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k
+ * Kernel : 6.6.118-android15-8-gb1422e39c313-abogki552867473-4k
  * SELinux: Enforcing
  * Patches: absent
  * Mitig. : KASLR=on SMEP=on SMAP=on PAN=on; KASAN compiled but disabled
@@ -64,31 +64,31 @@
 #define PAGE 4096UL
 #define SOCKBUF 8192
 
-/* do_timer_create+0xa8 in the PKX110 6.6.118 image (BTF/disasm). */
-#define STATIC_TIMER_SITE 0xffffffc0801a4dfcULL
-#define TIMER_SITE_LOW21 0x1a4dfcULL
+/* do_timer_create+0xa8 in the PJZ110 b142 6.6.118 image (BTF/disasm). */
+#define STATIC_TIMER_SITE 0xffffffc0801a652cULL
+#define TIMER_SITE_LOW21 0x1a652cULL
 #define TIMER_ALLOC 0x108ULL
 
 /* cred_jar: sizeof(struct cred) and the kmem_cache_alloc bytes_alloc. */
 #define CRED_REQ 0xb8ULL
 #define CRED_ALLOC 0xc0ULL
 
-/* PKX110 6.6.118 link-time addresses (kallsyms) and BTF field offsets. */
+/* PJZ110 b142 6.6.118 link-time addresses (kallsyms) and BTF field offsets. */
 #define SELINUX_STATE_STATIC 0xffffffc08239c620ULL
 #define PANIC_ON_WARN_STATIC 0xffffffc08214b2ccULL
 #define CRED_UID_OFF 0x8ULL
 
-/* task_struct / cred layout on PKX110 6.6.118 (BTF). */
+/* task_struct / cred layout on PJZ110 b142 6.6.118 (BTF). */
 #define OFF_TASK_CRED 0x820ULL
-#define COPY_PROCESS_LOW21 0xab944ULL
+#define COPY_PROCESS_LOW21 0xacdb0ULL
 #define TASK_ALLOC_BYTES 0x12c0ULL
 #define FULLCAP 0x1ffffffffffULL
 
 /* Link-time symbols for the fake cred's refcounted sub-objects. */
-#define ROOT_USER_STATIC 0xffffffc08216f6e0ULL
-#define INIT_USER_NS_STATIC 0xffffffc08216f450ULL
-#define INIT_UCOUNTS_STATIC 0xffffffc0821711b0ULL
-#define INIT_GROUPS_STATIC 0xffffffc082170c40ULL
+#define ROOT_USER_STATIC 0xffffffc08216f830ULL
+#define INIT_USER_NS_STATIC 0xffffffc08216f5a0ULL
+#define INIT_UCOUNTS_STATIC 0xffffffc082171300ULL
+#define INIT_GROUPS_STATIC 0xffffffc082170d90ULL
 #define SELINUX_BLOB_OFF 0x0ULL
 #define SELINUX_SID_KERNEL 1U
 

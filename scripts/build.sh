@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build bin/timer for OnePlus 13 (PJZ110), kernel 6.6.118-android15-8-g9bc34d5b0c79.
+# Build bin/timer for OnePlus 13 (PJZ110), kernel 6.6.118-android15-8-gb1422e39c313.
 #
 # Static, non-PIE: the payload re-execs itself through /proc/self/exe after the
 # cred write. Flags match the upstream build.
